@@ -1,0 +1,312 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaGameManager.ViewModels"
+        xmlns:controls="using:AvaGameManager.Controls"
+        x:Class="AvaGameManager.Views.GameLaunchWindow"
+        Title="游戏启动管理器"
+        Width="600"
+        Height="650"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Topmost="True"
+        Background="#FFFFFF"
+        x:DataType="vm:GameLaunchViewModel">
+    
+    <Design.DataContext>
+        <vm:GameLaunchViewModel GameName="测试游戏" GameIconPath=""/>
+    </Design.DataContext>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题区域 -->
+        <Border Grid.Row="0" 
+                Background="#F5F5F5"
+                Padding="20,12"
+                BorderBrush="#E0E0E0"
+                BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" 
+                       HorizontalAlignment="Left"
+                       Spacing="10">
+                <Border Width="32" 
+                       Height="32" 
+                       Background="#0078D4" 
+                       CornerRadius="5"
+                       HorizontalAlignment="Center">
+                    <controls:GameIconImage SourcePath="{Binding GameIconPath}"
+                                          Width="32"
+                                          Height="32"
+                                          Stretch="Uniform"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="游戏启动管理器" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Foreground="#333333"/>
+                    <TextBlock Text="{Binding GameName}"
+                              FontSize="12"
+                              Foreground="#666666"
+                              Margin="0,1,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- 启动状态区域 -->
+        <StackPanel Grid.Row="1" 
+                   VerticalAlignment="Center" 
+                   HorizontalAlignment="Center"
+                   Margin="20,15"
+                   Spacing="15">
+            
+            <!-- 启动进度指示器 -->
+            <Border Background="#F0F8FF"
+                   CornerRadius="10"
+                   Padding="25,20"
+                   BorderBrush="#0078D4"
+                   BorderThickness="2"
+                   IsVisible="{Binding IsLaunching}">
+                <StackPanel HorizontalAlignment="Center" Spacing="12">
+                    <ProgressBar IsIndeterminate="True"
+                               Width="180"
+                               Height="5"
+                               Foreground="#0078D4"
+                               Background="#E0E0E0"/>
+                    <TextBlock Text="{Binding LaunchMessage}"
+                              FontSize="14"
+                              FontWeight="SemiBold"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center"
+                              Foreground="#333333"/>
+                    <TextBlock Text="游戏正在准备中..."
+                              FontSize="12"
+                              HorizontalAlignment="Center"
+                              Foreground="#666666"
+                              Opacity="0.8"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- 启动完成提示 -->
+            <Border Background="#F0FFF0"
+                   CornerRadius="10"
+                   Padding="25,20"
+                   BorderBrush="#4CAF50"
+                   BorderThickness="2"
+                   IsVisible="{Binding !IsLaunching}">
+                <StackPanel HorizontalAlignment="Center" Spacing="12">
+                    <TextBlock Text="✅" 
+                              FontSize="28"
+                              HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding LaunchMessage}"
+                              FontSize="14"
+                              FontWeight="SemiBold"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center"
+                              Foreground="#333333"/>
+                    <TextBlock Text="游戏已准备就绪，您可以开始游戏了"
+                              FontSize="12"
+                              HorizontalAlignment="Center"
+                              Foreground="#666666"
+                              Opacity="0.8"/>
+                </StackPanel>
+            </Border>
+                      
+        </StackPanel>
+        
+        <!-- 备份文件夹列表区域 -->
+        <Border Grid.Row="2" 
+                Margin="25,0,25,20"
+                Background="#FAFAFA"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 列表标题栏 -->
+                <Border Grid.Row="0" 
+                        Background="#F0F0F0"
+                        CornerRadius="8,8,0,0"
+                        Padding="15,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" 
+                                   Orientation="Horizontal" 
+                                   VerticalAlignment="Center"
+                                   Spacing="8">
+                            <TextBlock Text="💾" 
+                                      FontSize="14"
+                                      VerticalAlignment="Center"/>
+                            <TextBlock Text="备份历史记录" 
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="#333333"
+                                      VerticalAlignment="Center"/>
+                            <Border Background="#0078D4"
+                                   CornerRadius="8"
+                                   Padding="6,2"
+                                   Margin="5,0,0,0">
+                                <TextBlock Text="{Binding BackupFolders.Count}" 
+                                          FontSize="12"
+                                          FontWeight="Bold"
+                                          Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                               Content="🔄 刷新"
+                               Command="{Binding RefreshBackupListCommand}"
+                               Padding="12,6"
+                               Background="#0078D4"
+                               Foreground="White"
+                               BorderBrush="Transparent"
+                               CornerRadius="4"
+                               ToolTip.Tip="刷新备份列表"/>
+                    </Grid>
+                </Border>
+                
+                <!-- 文件夹列表 -->
+                <ListBox Grid.Row="1"
+                        ItemsSource="{Binding BackupFolders}"
+                        MinHeight="140"
+                        MaxHeight="200"
+                        Background="White"
+                        BorderBrush="Transparent"
+                        Padding="0,5">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12,8"
+                                   Background="Transparent"
+                                   Margin="2,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- 文件夹名称和图标 -->
+                                    <StackPanel Grid.Column="0"
+                                               Orientation="Horizontal"
+                                               VerticalAlignment="Center"
+                                               Spacing="8">
+                                        <TextBlock Text="📁" 
+                                                  FontSize="14"
+                                                  VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding}"
+                                                 FontSize="14"
+                                                 FontWeight="Medium"
+                                                 Foreground="#333333"
+                                                 VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    
+                                    <!-- 操作按钮组 -->
+                                    <StackPanel Grid.Column="1" 
+                                               Orientation="Horizontal"
+                                               Spacing="6">
+                                        <Button Content="✏️ 重命名"
+                                               Command="{Binding $parent[Window].DataContext.RenameBackupCommand}"
+                                               CommandParameter="{Binding}"
+                                               Padding="10,5"
+                                               FontSize="12"
+                                               Background="#FF9800"
+                                               Foreground="White"
+                                               BorderBrush="Transparent"
+                                               CornerRadius="4"
+                                               ToolTip.Tip="重命名此备份"/>
+                                        
+                                        <Button Content="📥 覆盖"
+                                               Command="{Binding $parent[Window].DataContext.OverwriteBackupCommand}"
+                                               CommandParameter="{Binding}"
+                                               Padding="10,5"
+                                               FontSize="12"
+                                               Background="#4CAF50"
+                                               Foreground="White"
+                                               BorderBrush="Transparent"
+                                               CornerRadius="4"
+                                               ToolTip.Tip="用此备份覆盖当前存档"/>
+                                        
+                                        <Button Content="🗑️ 删除"
+                                               Command="{Binding $parent[Window].DataContext.DeleteBackupCommand}"
+                                               CommandParameter="{Binding}"
+                                               Padding="10,5"
+                                               FontSize="12"
+                                               Background="#F44336"
+                                               Foreground="White"
+                                               BorderBrush="Transparent"
+                                               CornerRadius="4"
+                                               ToolTip.Tip="删除此备份"/>
+                                    </StackPanel>
+                                </Grid>
+                                
+                                <!-- 悬停效果 -->
+                                <Border.Styles>
+                                    <Style Selector="Border:pointerover">
+                                        <Setter Property="Background" Value="#F5F5F5"/>
+                                    </Style>
+                                </Border.Styles>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+        
+        <!-- 底部操作区域 -->
+        <Border Grid.Row="3" 
+                Background="#F8F8F8"
+                Padding="25,15"
+                BorderBrush="#E0E0E0"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Vertical" 
+                       HorizontalAlignment="Center" 
+                       Spacing="12">
+                
+                <!-- 目录快捷操作 -->
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Center"
+                           Spacing="12">
+                    <Button Content="📂 打开存档目录" 
+                           Command="{Binding OpenSaveDirectoryCommand}"
+                           Padding="16,8"
+                           Background="White"
+                           Foreground="#333333"
+                           BorderBrush="#CCCCCC"
+                           BorderThickness="1"
+                           CornerRadius="5"
+                           ToolTip.Tip="打开游戏存档所在文件夹"/>
+                    
+                    <Button Content="📦 打开备份目录" 
+                           Command="{Binding OpenBackupDirectoryCommand}"
+                           Padding="16,8"
+                           Background="White"
+                           Foreground="#333333"
+                           BorderBrush="#CCCCCC"
+                           BorderThickness="1"
+                           CornerRadius="5"
+                           ToolTip.Tip="打开备份文件存储位置"/>
+                </StackPanel>
+                
+                <!-- 关闭按钮 -->
+                <Button Content="✅ 完成并关闭" 
+                       Click="CloseButton_Click"
+                       Padding="22,10"
+                       Background="#0078D4"
+                       Foreground="White"
+                       BorderBrush="Transparent"
+                       CornerRadius="5"
+                       HorizontalAlignment="Center"
+                       FontWeight="SemiBold"
+                       ToolTip.Tip="关闭启动管理窗口"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaGameManager.ViewModels"
+        x:Class="AvaGameManager.Views.GameEditWindow"
+        x:DataType="vm:GameEditViewModel"
+        Title="{Binding WindowTitle}"
+        Width="550"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+    
+    <Window.Styles>
+        <Style Selector="Button.browse-btn">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="Button.browse-btn:pointerover">
+            <Setter Property="Background" Value="#106EBE"/>
+        </Style>
+        
+        <Style Selector="Button.action-btn">
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="36"/>
+        </Style>
+        
+        <Style Selector="Button.cancel-btn">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        
+        <Style Selector="Button.cancel-btn:pointerover">
+            <Setter Property="Background" Value="#F5F5F5"/>
+        </Style>
+        
+        <Style Selector="Button.save-btn">
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        
+        <Style Selector="Button.save-btn:pointerover">
+            <Setter Property="Background" Value="#106EBE"/>
+        </Style>
+        
+        <Style Selector="TextBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinHeight" Value="36"/>
+        </Style>
+        
+        <Style Selector="TextBox:pointerover">
+            <Setter Property="BorderBrush" Value="#0078D4"/>
+        </Style>
+        
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="#0078D4"/>
+        </Style>
+        
+        <Style Selector="TextBlock.header">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+        
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Styles>
+    
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- 顶部标题栏 -->
+        <Border Grid.Row="0" 
+                Background="#F5F5F5" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,0,0,1"
+                Padding="20,15">
+            <TextBlock Text="{Binding WindowTitle}" 
+                       Classes="header"/>
+        </Border>
+        
+        <!-- 主内容区域 -->
+        <ScrollViewer Grid.Row="1" 
+                      Padding="25,20"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="15">
+                <!-- 游戏名称 -->
+                <StackPanel>
+                    <TextBlock Text="游戏名称" Classes="label"/>
+                    <TextBox Text="{Binding EditingGame.Name}" 
+                             Watermark="请输入游戏名称"/>
+                </StackPanel>
+
+                <!-- 游戏路径 -->
+                <StackPanel>
+                    <TextBlock Text="游戏路径" Classes="label"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Grid.Column="0" 
+                                 Text="{Binding EditingGame.Path}" 
+                                 Watermark="请选择游戏exe文件" 
+                                 IsReadOnly="True" 
+                                 Margin="0,0,10,0"/>
+                        <Button Grid.Column="1" 
+                                Content="浏览" 
+                                Command="{Binding BrowsePathCommand}"
+                                Classes="browse-btn"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- 存档路径 -->
+                <StackPanel>
+                    <TextBlock Text="存档路径" Classes="label"/>
+                    <TextBox Text="{Binding EditingGame.SavePath}" 
+                             Watermark="请输入存档文件夹路径"/>
+                </StackPanel>
+
+                <!-- 备份路径 -->
+                <StackPanel>
+                    <TextBlock Text="备份路径" Classes="label"/>
+                    <TextBox Text="{Binding EditingGame.BackupPath}" 
+                             Watermark="请输入备份文件夹路径"/>
+                </StackPanel>
+
+                <!-- 图标路径 -->
+                <StackPanel>
+                    <TextBlock Text="图标路径" Classes="label"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Grid.Column="0" 
+                                 Text="{Binding EditingGame.IconPath}" 
+                                 Watermark="请选择图标文件" 
+                                 IsReadOnly="True" 
+                                 MaxWidth="400"
+                                 Margin="0,0,10,0"/>
+                        <Button Grid.Column="1" 
+                                Content="浏览" 
+                                Command="{Binding BrowseIconCommand}"
+                                Classes="browse-btn"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- 保存热键 -->
+                <StackPanel>
+                    <TextBlock Text="保存热键" Classes="label"/>
+                    <TextBox Text="{Binding EditingGame.SaveShortcut}" 
+                             Watermark="例如: Ctrl+S"/>
+                </StackPanel>
+
+                <!-- 读取热键 -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="读取热键" Classes="label"/>
+                    <TextBox Text="{Binding EditingGame.LoadShortcut}" 
+                             Watermark="例如: Ctrl+L"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 底部按钮区域 -->
+        <Border Grid.Row="2" 
+                Background="#FAFAFA" 
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,1,0,0"
+                Padding="25,15">
+            <StackPanel Orientation="Horizontal" 
+                        Spacing="12" 
+                        HorizontalAlignment="Right">
+                <Button Content="取消" 
+                        Command="{Binding CancelCommand}" 
+                        Classes="action-btn cancel-btn"
+                        Width="90"/>
+                <Button Content="保存" 
+                        Command="{Binding SaveCommand}" 
+                        Classes="action-btn save-btn"
+                        Width="90"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

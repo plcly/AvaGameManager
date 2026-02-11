@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AvaGameManager.ReadIcon/AvaGameManager.ReadIcon.csproj" />
+  <Project Path="AvaGameManager.Service/AvaGameManager.Service.csproj" />
+  <Project Path="AvaGameManager/AvaGameManager.csproj" />
+</Solution>
